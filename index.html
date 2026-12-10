@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PangaFasta - Nyumba, Vyumba, Hosteli & Fremu</title>
+  <title>PangaFasta - Nyumba, Vyumba, Hosteli & Fremu Tanzania</title>
   <style>
     :root {
       --primary: #14452f;
@@ -19,123 +19,48 @@
       --rented-text: #b91c1c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
-    header {
-      background: var(--primary); color: #fff; padding: 14px 16px;
-      display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 38px; height: 38px; background: var(--primary-light);
-      border: 1.5px solid var(--accent); border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 20px; color: var(--accent);
-    }
-    .brand h1 { font-size: 18px; font-weight: 700; }
-    .brand p { font-size: 11px; color: #d1fae5; }
-    .fee-badge {
-      background: rgba(212, 175, 55, 0.2); border: 1px solid var(--accent);
-      color: #fef08a; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 700;
-    }
-    .controls { padding: 14px 16px 6px; background: #fff; border-bottom: 1px solid #e5e7eb; }
-    .search-box {
-      width: 100%; padding: 11px 14px; border: 1.5px solid #d1d5db;
-      border-radius: 12px; font-size: 14px; margin-bottom: 10px; outline: none;
-    }
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      padding: 7px 14px; border-radius: 20px; border: 1px solid #d1d5db;
-      background: #f9fafb; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;
-    }
-    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .status-filter { display: flex; gap: 8px; padding: 10px 16px 0; }
-    .st-btn {
-      flex: 1; padding: 8px; border-radius: 10px; border: 1px solid #d1d5db;
-      background: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .st-btn.active { background: #1f2937; color: #fff; border-color: #1f2937; }
-    .listings { padding: 14px 16px; display: grid; gap: 16px; }
-    .card {
-      background: var(--card); border-radius: 16px; overflow: hidden;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #e5e7eb;
-    }
-    .card.is-rented { opacity: 0.88; }
-    .img-wrap { position: relative; height: 195px; background: #e5e7eb; }
-    .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .cat-tag {
-      position: absolute; top: 12px; left: 12px;
-      background: rgba(20, 69, 47, 0.92); color: #fff;
-      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
-    }
-    .status-badge {
-      position: absolute; top: 12px; right: 12px;
-      padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 800;
-    }
-    .status-open { background: var(--open-bg); color: var(--open-text); border: 1px solid #86efac; }
-    .status-rented { background: var(--rented-bg); color: var(--rented-text); border: 1px solid #fca5a5; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    header { background: var(--primary); color: #fff; padding: 18px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; max-width: 1000px; margin: 0 auto; }
+    .header-top h1 { font-size: 22px; font-weight: 800; }
+    .header-top p { font-size: 12px; color: #d1fae5; margin-top: 2px; }
+    .btn-post { background: var(--accent); color: #111827; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; }
+    .search-bar { max-width: 1000px; margin: 14px auto 0; }
+    .search-bar input { width: 100%; padding: 12px 14px; border-radius: 10px; border: none; font-size: 14px; outline: none; }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding: 14px 16px; max-width: 1000px; margin: 0 auto; }
+    .filter-btn { background: #fff; border: 1px solid #d1d5db; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; white-space: nowrap; }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; }
+    .card-banner { height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 14px; position: relative; background: linear-gradient(135deg, var(--primary), var(--primary-light)); }
+    .card-banner span.emoji { font-size: 44px; margin-bottom: 6px; }
+    .card-banner img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
     .card-body { padding: 14px; }
-    .price { font-size: 20px; font-weight: 800; color: var(--primary); }
-    .price span { font-size: 13px; font-weight: 500; color: var(--muted); }
-    .loc { font-size: 14px; color: #4b5563; margin: 4px 0 6px; }
-    .broker-tag { font-size: 12px; color: #374151; font-weight: 600; margin-bottom: 8px; }
-    .desc { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
-    .verified {
-      display: inline-block; background: #ecfdf5; color: #047857;
-      padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-bottom: 12px;
-    }
-    .actions { display: flex; gap: 8px; }
-    .btn-pay {
-      flex: 1; background: #0284c7; color: #fff; border: none;
-      padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;
-    }
-    .btn-pay:disabled { background: #9ca3af; cursor: not-allowed; }
-    .btn-toggle {
-      background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
-      padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid #e5e7eb; display: flex; justify-content: space-around;
-      padding: 8px 0; z-index: 100;
-    }
-    .nav-item {
-      background: none; border: none; display: flex; flex-direction: column;
-      align-items: center; gap: 3px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer;
-    }
-    .nav-item.active { color: var(--primary); }
-    .modal {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65);
-      z-index: 200; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal.show { display: flex; }
-    .modal-box {
-      background: #fff; width: 100%; max-width: 430px; border-radius: 16px;
-      padding: 20px; max-height: 90vh; overflow-y: auto;
-    }
-    .modal-box h2 { font-size: 18px; margin-bottom: 12px; color: var(--primary); }
-    .field { margin-bottom: 11px; }
-    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;
-    }
-    .modal-btns { display: flex; gap: 10px; margin-top: 14px; }
-    .btn-save { flex: 1; background: var(--primary); color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; }
-    .btn-close { background: #e5e7eb; color: #374151; border: none; padding: 12px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
-    .phone-box {
-      display: none; margin-top: 12px; padding: 12px; background: #dcfce7;
-      color: #15803d; border-radius: 10px; font-weight: 800; text-align: center; font-size: 16px;
-    }
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .stat-card { background: #f3f4f6; padding: 10px 6px; border-radius: 10px; text-align: center; border: 1px solid #e5e7eb; }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+    .card-title { font-size: 17px; font-weight: 700; margin: 6px 0 4px; color: var(--text); }
+    .card-loc { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .card-price { font-size: 16px; font-weight: 800; color: var(--primary); }
+    .verified-tag { font-size: 12px; color: var(--open-text); font-weight: 600; margin-top: 6px; margin-bottom: 12px; }
+    .btn-submit { width: 100%; background: var(--primary); color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; display: block; text-align: center; text-decoration: none; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+    .modal-content { background: #fff; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 20px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .modal-header h2 { font-size: 18px; color: var(--primary); }
+    .close-btn { font-size: 26px; cursor: pointer; color: var(--muted); line-height: 1; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+    .modal-btns { display: flex; gap: 10px; width: 100%; margin-top: 10px; }
+    .phone-box { display: none; margin-top: 12px; padding: 12px; background: var(--open-bg); color: var(--open-text); border-radius: 10px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-card { background: #f3f4f6; padding: 12px 8px; border-radius: 10px; text-align: center; }
     .stat-num { font-size: 20px; font-weight: 800; color: var(--primary); }
-    .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .broker-list { border-top: 1px solid #e5e7eb; padding-top: 10px; }
-    .broker-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 0; border-bottom: 1px solid #f3f4f6; font-size: 13px;
-    }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
+    .broker-list { border-top: 1px solid #e5e7eb; }
+    .broker-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e5e7eb; }
+    footer { text-align: center; margin-top: 30px; padding: 16px; font-size: 13px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -165,7 +90,6 @@
   <div id="listingsGrid" class="listings-grid"></div>
 </div>
 
-<!-- Modal ya Kutangaza Nyumba & Uhakiki wa Dalali -->
 <div id="postModal" class="modal">
   <div class="modal-content">
     <div class="modal-header">
@@ -194,11 +118,15 @@
       <input type="number" id="price" placeholder="Mfano: 350000">
     </div>
     <div class="form-group">
+      <label>Picha ya Nyumba (Hiari - Chagua kutoka kwenye simu)</label>
+      <input type="file" id="photoInput" accept="image/*">
+    </div>
+    <div class="form-group">
       <label>Jina la Mmiliki / Dalali</label>
       <input type="text" id="brokerName" placeholder="Jina lako kamili">
     </div>
     <div class="form-group">
-      <label>Utambulisho wa Uhakiki (NIDA / Leseni / Barua ya Mtaa)</label>
+      <label>Utambulisho wa Uhakiki</label>
       <select id="idType">
         <option value="NIDA">Namba ya NIDA</option>
         <option value="Leseni ya Biashara">Leseni ya Biashara / Udalali</option>
@@ -217,18 +145,14 @@
       <label>Maelezo ya Ziada</label>
       <textarea id="description" rows="3" placeholder="Mfano: Ina umeme LUKU, maji, fensi na parking..."></textarea>
     </div>
-    <div class="modal-btns">
-      <button class="btn-submit" onclick="addListing()">Chapisha Tangazo</button>
-    </div>
+    <button class="btn-submit" onclick="addListing()">Chapisha Tangazo</button>
   </div>
 </div>
 
-<!-- Modal ya Maelezo ya Nyumba & Namba ya Simu -->
 <div id="detailModal" class="modal">
   <div class="modal-content" id="detailContent"></div>
 </div>
 
-<!-- Modal ya Admin Panel -->
 <div id="adminModal" class="modal">
   <div class="modal-content">
     <div class="modal-header">
@@ -240,261 +164,8 @@
     <div class="broker-list" id="brokerList"></div>
   </div>
 </div>
-
 <footer>
   <p>&copy; 2026 PangaFasta Tanzania. Haki zote zimehifadhiwa.</p>
-  <p style="margin-top:6px;"><a href="#" onclick="openAdmin(); return false;" style="color:var(--muted);text-decoration:none;font-size:12px;">Admin Panel</a></p>
+  <p style="margin-top:8px;"><a href="#" onclick="openAdmin(); return false;" style="color:var(--primary);font-weight:700;text-decoration:none;font-size:12px;">🔐 Admin Panel</a></p>
 </footer>
-<script>
-  let currentCategory = 'All';
-
-  const defaultListings = [
-    {
-      id: 1,
-      title: "Nyumba ya Kisasa Vyumba 3",
-      category: "Nyumba",
-      location: "Mbezi Beach, Dar es Salaam",
-      price: 650000,
-      status: "Wazi",
-      broker: "Juma Dalali",
-      idType: "NIDA",
-      idNumber: "19900512-14102-00001-24",
-      verified: true,
-      phone: "0712000111",
-      desc: "Nyumba nzuri yenye master bedroom, sebule kubwa, jiko la kisasa, maji ya DAWASA na parking ya magari 3.",
-      img: "https://unsplash.com"
-    },
-    {
-      id: 2,
-      title: "Chumba Master Self-Contained",
-      category: "Chumba",
-      location: "Kimara Saranga, Dar es Salaam",
-      price: 120000,
-      status: "Wazi",
-      broker: "Amina Properties",
-      idType: "Leseni ya Biashara",
-      idNumber: "BL-2026-8841",
-      verified: true,
-      phone: "0754000222",
-      desc: "Chumba kikubwa chenye choo ndani, tiles, gypsum, LUKU ya kujitegemea na ulinzi masaa 24.",
-      img: "https://unsplash.com"
-    },
-    {
-      id: 3,
-      title: "Hosteli ya Wanafunzi (Karibu na Chuo)",
-      category: "Hosteli",
-      location: "Ubungo Maji, Dar es Salaam",
-      price: 80000,
-      status: "Wazi",
-      broker: "Mzee Kileo",
-      idType: "Barua ya Serikali ya Mtaa",
-      idNumber: "UBG/MT/2026/09",
-      verified: true,
-      phone: "0655000333",
-      desc: "Vitanda, magodoro, Wi-Fi ya bure, maji masaa 24 na mazingira tulivu ya kujisomea.",
-      img: "https://unsplash.com"
-    },
-    {
-      id: 4,
-      title: "Fremu ya Biashara Barabarani",
-      category: "Fremu",
-      location: "Kariakoo, Dar es Salaam",
-      price: 500000,
-      status: "Imepangishwa",
-      broker: "Hassan Real Estate",
-      idType: "NIDA",
-      idNumber: "19851103-11204-00019-11",
-      verified: true,
-      phone: "0784000444",
-      desc: "Fremu iko eneo leneo lenye mzunguko mkubwa wa watu, inafaa kwa duka la nguo, vifaa vya simu au ofisi.",
-      img: "https://unsplash.com"
-    }
-  ];
-
-  let listings = JSON.parse(localStorage.getItem('pangafasta_v10')) || defaultListings;
-
-  function saveListings() {
-    localStorage.setItem('pangafasta_v10', JSON.stringify(listings));
-  }
-
-  function formatPrice(num) {
-    return Number(num).toLocaleString('sw-TZ') + ' TZS/mwezi';
-  }
-
-  function renderListings(data) {
-    const grid = document.getElementById('listingsGrid');
-    grid.innerHTML = '';
-
-    if (data.length === 0) {
-      grid.innerHTML = '<p style="text-align:center;color:var(--muted);grid-column:1/-1;padding:30px;">Hakuna tangazo lililopatikana.</p>';
-      return;
-    }
-
-    data.forEach(item => {
-      const isOpen = item.status === 'Wazi';
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `
-        <img src="${item.img}" alt="${item.title}" class="card-img">
-        <div class="card-body">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span class="badge" style="background:#e5e7eb;color:#374151;">${item.category}</span>
-            <span class="badge" style="background:${isOpen ? 'var(--open-bg)' : 'var(--rented-bg)'};color:${isOpen ? 'var(--open-text)' : 'var(--rented-text)'};">${item.status}</span>
-          </div>
-          <h3 class="card-title">${item.title}</h3>
-          <p class="card-loc">📍 ${item.location}</p>
-          <p class="card-price">${formatPrice(item.price)}</p>
-          <p style="font-size:12px;color:#15803d;margin-top:4px;">✔ ${item.broker} (${item.idType})</p>
-          <div class="modal-btns" style="margin-top:12px;">
-            <button class="btn-submit" style="padding:8px;font-size:13px;" onclick="viewDetails(${item.id})">Angalia & Wasiliana</button>
-          </div>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
-  }
-
-  function setCategory(cat, btn) {
-    currentCategory = cat;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    filterListings();
-  }
-
-  function filterListings() {
-    const query = document.getElementById('searchInput').value.toLowerCase();
-    const filtered = listings.filter(item => {
-      const matchCat = currentCategory === 'All' || item.category === currentCategory;
-      const matchQuery = item.title.toLowerCase().includes(query) ||
-                         item.location.toLowerCase().includes(query) ||
-                         item.category.toLowerCase().includes(query);
-      return matchCat && matchQuery;
-    });
-    renderListings(filtered);
-  }
-
-  function openModal(id) {
-    document.getElementById(id).style.display = 'flex';
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).style.display = 'none';
-  }
-
-  function revealPhone() {
-    const box = document.getElementById('phoneRevealBox');
-    if (box) box.style.display = 'block';
-  }
-
-  function addListing() {
-    const title = document.getElementById('title').value.trim();
-    const category = document.getElementById('category').value;
-    const location = document.getElementById('location').value.trim();
-    const price = document.getElementById('price').value.trim();
-    const broker = document.getElementById('brokerName').value.trim();
-    const idType = document.getElementById('idType').value;
-    const idNumber = document.getElementById('idNumber').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const desc = document.getElementById('description').value.trim();
-
-    if (!title || !location || !price || !phone || !idNumber) {
-      alert('Tafadhali jaza taarifa zote muhimu pamoja na namba ya uhakiki!');
-      return;
-    }
-
-    const newListing = {
-      id: Date.now(),
-      title,
-      category,
-      location,
-      price: Number(price),
-      status: "Wazi",
-      broker: broker || "Mmiliki",
-      idType,
-      idNumber,
-      verified: true,
-      phone,
-      desc: desc || "Wasiliana nasi kwa maelezo zaidi na kuona nyumba.",
-      img: "https://unsplash.com"
-    };
-
-    listings.unshift(newListing);
-    saveListings();
-    filterListings();
-    closeModal('postModal');
-
-    document.getElementById('title').value = '';
-    document.getElementById('location').value = '';
-    document.getElementById('price').value = '';
-    document.getElementById('brokerName').value = '';
-    document.getElementById('idNumber').value = '';
-    document.getElementById('phone').value = '';
-    document.getElementById('description').value = '';
-  }
-
-  function viewDetails(id) {
-    const item = listings.find(l => l.id === id);
-    if (!item) return;
-
-    let waPhone = item.phone.startsWith('0') ? '255' + item.phone.substring(1) : item.phone;
-    const waMsg = encodeURIComponent(`Habari ${item.broker}, nimeona tangazo lako la "${item.title}" (${item.location}) kwenye PangaFasta. Je, bado ipo wazi?`);
-
-    const content = document.getElementById('detailContent');
-    content.innerHTML = `
-      <div class="modal-header">
-        <h2>${item.title}</h2>
-        <span class="close-btn" onclick="closeModal('detailModal')">&times;</span>
-      </div>
-      <img src="${item.img}" style="width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
-      <p><strong>📍 Eneo:</strong> ${item.location}</p>
-      <p><strong>💰 Kodi:</strong> ${formatPrice(item.price)}</p>
-      <p><strong>✔ Mhusika:</strong> ${item.broker} (${item.idType})</p>
-      <p style="margin:10px 0;color:var(--muted);line-height:1.5;">${item.desc}</p>
-      <div class="modal-btns" style="margin-top:16px;">
-        <button class="btn-submit" onclick="revealPhone()">📞 Onyesha Namba ya Mhusika</button>
-      </div>
-      <div id="phoneRevealBox" class="pnone-box" style="padding:12px;background:#dcfce7;">
-        <p style="font-weight:bold;margin-bottom:8px;">Simu: ${item.phone}</p>
-        <div class="modal-btns">
-          <a href="https://wa.me{waPhone}?text=${waMsg}" target="_blank" class="btn-submit" style="background:#16a34a;text-align:center;text-decoration:none;">💬 WhatsApp</a>
-          <a href="tel:${item.phone}" class="btn-submit" style="background:var(--primary);text-align:center;text-decoration:none;">📞 Piga Moja kwa Moja</a>
-        </div>
-      </div>
-    `;
-    openModal('detailModal');
-  }
-
-  function openAdmin() {
-    const pass = prompt("Ingiza nenosiri la Admin:");
-    if (pass === "1234") {
-      const total = listings.length;
-      const openCount = listings.filter(l => l.status === 'Wazi').length;
-      const rentedCount = total - openCount;
-
-      document.getElementById('adminStats').innerHTML = `
-        <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-lbl">Jumla</div></div>
-        <div class="stat-card"><div class="stat-num">${openCount}</div><div class="stat-lbl">Zilizo Wazi</div></div>
-        <div class="stat-card"><div class="stat-num">${rentedCount}</div><div class="stat-lbl">Zimepangishwa</div></div>
-      `;
-
-      const brokerList = document.getElementById('brokerList');
-      brokerList.innerHTML = listings.map(l => `
-        <div class="broker-row">
-          <div>
-            <strong>${l.broker}</strong><br>
-            <small style="color:var(--muted);">${l.idType}: ${l.idNumber}</small>
-          </div>
-          <span class="badge" style="background:var(--open-bg);color:var(--open-text);">✔ Amehakikiwa</span>
-        </div>
-      `).join('');
-
-      openModal('adminModal');
-    } else if (pass !== null) {
-      alert("Nenosiri si sahihi!");
-    }
-  }
-
-  renderListings(listings);
-</script>
-</body>
-</html>
+<html>
